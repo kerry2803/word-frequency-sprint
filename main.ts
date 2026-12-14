@@ -12,7 +12,9 @@
 // longer words. Only the <=10 winning words are ever converted to strings.
 import fs from 'node:fs';
 
+// Guard: a non-Buffer input would silently corrupt byte offsets below.
 function solve(buf) {
+  if (!Buffer.isBuffer(buf)) throw new TypeError('solve expects a Buffer');
   const n = buf.length;
   if (n === 0) return '';
 
